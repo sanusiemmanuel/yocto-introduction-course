@@ -1,0 +1,50 @@
+# ======================================================================
+# Reproduce the build and the host-side verification (non-interactive)
+# Host: Ubuntu 26.04 x86_64, toolchain: Ubuntu package gcc-aarch64-linux-gnu
+# Run from inside the hello-shared/ directory.
+# ======================================================================
+
+# 0. One-time host setup (needs sudo; skip if already installed)
+sudo apt-get update
+sudo apt-get install -y make file gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+# 1. Select the toolchain
+export CROSS_COMPILE=aarch64-linux-gnu-
+"${CROSS_COMPILE}gcc" --version
+
+# 2. Clean, then build (captured log)
+{
+        printf 'CROSS_COMPILE=%s\n' "$CROSS_COMPILE"
+        "${CROSS_COMPILE}gcc" --version &&
+        make clean &&
+        make
+} 2>&1 | tee build.log
+build_status=${PIPESTATUS[0]}
+printf 'Build exit status: %d\n' "$build_status" | tee -a build.log
+
+# 3. Architecture of both artifacts
+file hello libmessage.so
+"${CROSS_COMPILE}readelf" -h hello         | grep -E 'Class|Type|Machine'
+"${CROSS_COMPILE}readelf" -h libmessage.so | grep -E 'Class|Type|Machine'
+
+# 4. Dynamic dependencies (NEEDED), soname and runtime search path (RUNPATH)
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -d libmessage.so
+"${CROSS_COMPILE}readelf" -d hello | grep -E 'NEEDED|RUNPATH|RPATH'
+
+# 5. Symbols: print_message undefined in hello, defined in libmessage.so;
+#    the C output routine (puts/printf) is undefined in libmessage.so -> libc.so.6
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello         | grep -E 'print_message'
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so | grep -E 'print_message|puts|printf'
+
+# 6. Dynamic loader requested by the executable
+"${CROSS_COMPILE}readelf" -l hello | grep -i 'interpreter'
+
+# ======================================================================
+# OPTIONAL - TARGET HARDWARE ONLY (NOT run by the automated verifier)
+# Raspberry Pi 3 running Raspberry Pi OS Lite (64-bit); replace user/host.
+# ======================================================================
+# scp hello libmessage.so pi@raspberrypi.local:~/hello-shared/
+# ssh pi@raspberrypi.local 'uname -m; dpkg --print-architecture'
+# ssh pi@raspberrypi.local 'cd ~/hello-shared && ./hello'
+# Expected output:  Hello from a shared library!
