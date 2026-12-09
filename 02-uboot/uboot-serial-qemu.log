@@ -1,0 +1,114 @@
+ Volume in drive : is BOOT       
+ Volume Serial Number is 4730-7DDE
+Directory for ::/
+
+BCM271~1 DTB     35272 2026-12-09   8:31  bcm2710-rpi-3-b-plus.dtb
+BCM283~1 DTB     24576 2026-12-09   8:31  bcm2837-rpi-3-b-plus.dtb
+bootcode bin     52624 2026-12-09   8:31 
+config   txt       328 2026-12-09   8:31 
+fixup    dat      7238 2026-12-09   8:31 
+overlays     <DIR>     2026-12-09   8:31 
+start    elf   2958240 2026-12-09   8:31 
+u-boot   bin    932848 2026-12-09   8:31 
+        8 files           4 011 126 bytes
+
+Directory for ::/overlays
+
+.            <DIR>     2026-12-09   8:31 
+..           <DIR>     2026-12-09   8:31 
+DISABL~1 DTB      1073 2026-12-09   8:31  disable-bt.dtbo
+        3 files               1 073 bytes
+
+Total files listed:
+       11 files           4 012 199 bytes
+                         61 012 480 bytes free
+
+
+
+U-Boot 2026.07 (Dec 09 2026 - 08:20:07 +0100)
+
+DRAM:  960 MiB
+RPI 3 Model B (0xa02082)
+Core:  68 devices, 14 uclasses, devicetree: board
+MMC:   mmc@7e202000: 0, mmc@7e300000: 1
+Loading Environment from FAT... Unable to read "uboot.env" from mmc0:1... 
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+
+starting USB...
+USB DWC2
+Bus usb@7e980000: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 2Hit any key to stop autoboot: 1Hit any key to stop autoboot: 0
+Card did not respond to voltage select! : -110
+Cannot persist EFI variables without system partition
+Missing RNG device for EFI_RNG_PROTOCOL
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+U-Boot>  version
+U-Boot 2026.07 (Dec 09 2026 - 08:20:07 +0100)
+
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GNU ld (GNU Binutils for Ubuntu) 2.46
+U-Boot> mmc info
+Device: mmc@7e202000
+Manufacturer ID: aa
+OEM: 5859
+Name: QEMU!
+Bus Speed: 50000000
+Mode: SD High Speed (50MHz)
+Rd Block Len: 512
+SD version 3.0
+High Capacity: No
+Capacity: 64 MiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes
+U-Boot> fatls mmc 0:1
+    35272   bcm2710-rpi-3-b-plus.dtb
+    24576   bcm2837-rpi-3-b-plus.dtb
+    52624   bootcode.bin
+      328   config.txt
+     7238   fixup.dat
+            overlays/
+  2958240   start.elf
+   932848   u-boot.bin
+
+7 file(s), 1 dir(s)
+
+U-Boot> fatls mmc 0:1 overlays
+            ./
+            ../
+     1073   disable-bt.dtbo
+
+1 file(s), 2 dir(s)
+
+U-Boot> printenv bootcmd
+bootcmd=bootflow scan
+U-Boot> fdt addr ${fdtcontroladdr}
+Working FDT set to 3bb00310
+U-Boot> fdt print / model
+model = "Raspberry Pi 3 Model B"
+U-Boot> saveenv
+Saving Environment to FAT... OK
+U-Boot> fatls mmc 0:1
+    35272   bcm2710-rpi-3-b-plus.dtb
+    24576   bcm2837-rpi-3-b-plus.dtb
+    52624   bootcode.bin
+      328   config.txt
+     7238   fixup.dat
+            overlays/
+  2958240   start.elf
+   932848   u-boot.bin
+    16384   uboot.env
+
+8 file(s), 1 dir(s)
+
+U-Boot> 

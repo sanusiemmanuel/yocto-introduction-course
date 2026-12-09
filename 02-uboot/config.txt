@@ -1,0 +1,8 @@
+# Enable the UART on GPIO14 (TXD, pin 8) / GPIO15 (RXD, pin 10)
+enable_uart=1
+# Start the ARM cores in 64-bit (AArch64) mode - required for a 64-bit U-Boot
+arm_64bit=1
+# Load U-Boot where the Linux kernel would normally be
+kernel=u-boot.bin
+# Give the PL011 UART back to the GPIO header (disable Bluetooth)
+dtoverlay=disable-bt
