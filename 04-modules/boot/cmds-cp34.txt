@@ -1,0 +1,14 @@
+uname -r
+dmesg | grep -i hello
+lsmod
+cat /sys/module/hello_emmanuel/parameters/name
+ls /sys/module/hello_emmanuel/ /sys/module/hello_emmanuel/parameters/
+cat /sys/module/hello_emmanuel/refcnt /sys/module/hello_emmanuel/initstate
+cat /proc/sys/kernel/tainted
+modinfo hello_emmanuel
+rmmod hello_emmanuel; dmesg | tail -n 1; lsmod
+cat /etc/modprobe.d/hello_emmanuel.conf
+modprobe hello_emmanuel; dmesg | tail -n 1; cat /sys/module/hello_emmanuel/parameters/name
+modprobe -r hello_emmanuel; insmod /root/hello_emmanuel.ko name=Emmanuel; dmesg | tail -n 1
+cat /sys/module/hello_emmanuel/parameters/name; rmmod hello_emmanuel; dmesg | tail -n 1
+poweroff -f

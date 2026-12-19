@@ -1,0 +1,3 @@
+# /etc/modules: modules loaded at boot by /init, one per line, with parameters.
+# Never list crashme here: a module that oopses on every boot bricks the board.
+hello_emmanuel name=Emmanuel

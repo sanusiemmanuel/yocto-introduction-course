@@ -1,0 +1,7 @@
+rmmod hello_emmanuel
+insmod /root/mismatched-v8.ko name=standin; echo "exit=$?"
+dmesg | tail -n 3
+lsmod
+cat /sys/module/hello_emmanuel/parameters/name /sys/module/hello_emmanuel/refcnt /sys/module/hello_emmanuel/srcversion
+rmmod hello_emmanuel; dmesg | tail -n 1; lsmod
+poweroff -f

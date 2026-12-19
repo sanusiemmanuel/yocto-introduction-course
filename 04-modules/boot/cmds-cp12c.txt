@@ -1,0 +1,6 @@
+rmmod hello_emmanuel
+modinfo /root/mismatched-v8-nomodversions.ko | grep vermagic
+insmod /root/mismatched-v8-nomodversions.ko; echo "exit=$?"
+dmesg | tail -n 1
+lsmod
+poweroff -f

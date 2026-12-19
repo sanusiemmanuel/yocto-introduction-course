@@ -1,0 +1,7 @@
+cat /proc/sys/kernel/tainted
+insmod /root/crashme.ko
+cat /proc/sys/kernel/tainted
+insmod /root/crashme2.ko
+cat /proc/sys/kernel/tainted
+lsmod
+poweroff -f

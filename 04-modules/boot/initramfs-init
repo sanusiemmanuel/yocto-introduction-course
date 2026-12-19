@@ -1,0 +1,23 @@
+#!/bin/busybox sh
+# /init: PID 1 of the hw04 initramfs (BusyBox, no init system).
+# There is no systemd here (no /etc/modules-load.d/) and no BusyBox init
+# (no /etc/inittab, /etc/init.d/rcS): THIS script is the init system, so
+# boot-time module loading happens here.
+/bin/busybox --install -s
+mount -t proc     proc     /proc
+mount -t sysfs    sysfs    /sys
+mount -t devtmpfs devtmpfs /dev
+echo
+echo "=== initramfs up: $(uname -r) ==="
+
+# Autoload: one module per line in /etc/modules, optionally followed by its
+# parameters (the Debian/Alpine convention). Parameters go on the modprobe line
+# because BusyBox modprobe (CONFIG_MODPROBE_SMALL=y) ignores /etc/modprobe.d/.
+if [ -f /etc/modules ]; then
+  grep -v -e '^#' -e '^$' /etc/modules | while read -r mod args; do
+    echo "init: modprobe $mod $args"
+    modprobe "$mod" $args || echo "init: FAILED to load $mod"
+  done
+fi
+echo
+exec setsid cttyhack sh

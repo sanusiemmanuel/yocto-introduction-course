@@ -1,0 +1,10 @@
+filename:       hello_emmanuel.ko
+version:        1.0
+description:    Hello-world module for the IOMICO kernel-modules homework
+author:         Emmanuel Sanusi
+license:        GPL
+srcversion:     D663BCA9760D44C92CDB8D6
+depends:        
+name:           hello_emmanuel
+vermagic:       6.18.67-v8-emmanuel-sanusi SMP preempt mod_unload modversions aarch64
+parm:           name:Who to greet (default: world) (charp)

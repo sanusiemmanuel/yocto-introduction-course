@@ -1,0 +1,8 @@
+make -C /home/emmanuel-sanusi/iomico/linux/build M=/home/emmanuel-sanusi/iomico/hw04/hello ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LOCALVERSION= INSTALL_MOD_PATH=/home/emmanuel-sanusi/iomico/rootfs-staging modules_install
+make[1]: Entering directory '/home/emmanuel-sanusi/iomico/linux/build'
+make[2]: Entering directory '/home/emmanuel-sanusi/iomico/hw04/hello'
+  INSTALL /home/emmanuel-sanusi/iomico/rootfs-staging/lib/modules/6.18.67-v8-emmanuel-sanusi/updates/hello_emmanuel.ko
+  XZ      /home/emmanuel-sanusi/iomico/rootfs-staging/lib/modules/6.18.67-v8-emmanuel-sanusi/updates/hello_emmanuel.ko.xz
+  DEPMOD  /home/emmanuel-sanusi/iomico/rootfs-staging/lib/modules/6.18.67-v8-emmanuel-sanusi
+make[2]: Leaving directory '/home/emmanuel-sanusi/iomico/hw04/hello'
+make[1]: Leaving directory '/home/emmanuel-sanusi/iomico/linux/build'

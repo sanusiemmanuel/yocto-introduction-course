@@ -1,0 +1,67 @@
+########## standin/mismatched-v8.ko
+== file
+standin/mismatched-v8.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=3721b4d0bcbd1898153ddc99266ce98d1a268755, not stripped
+== modinfo
+filename:       /home/emmanuel-sanusi/iomico/hw04/standin/mismatched-v8.ko
+version:        1.0
+description:    Hello-world module for the IOMICO kernel-modules homework
+author:         Emmanuel Sanusi
+license:        GPL
+srcversion:     D663BCA9760D44C92CDB8D6
+depends:        
+name:           hello_emmanuel
+vermagic:       6.18.67-v8 SMP preempt mod_unload modversions aarch64
+parm:           name:Who to greet (default: world) (charp)
+== the raw .modinfo section (where all of that text physically lives)
+  [22] .modinfo          PROGBITS        0000000000000000 000140 000130 00   A  0   0  1
+  [28] .gnu.linkonce.this_module PROGBITS        0000000000000000 000358 0004c0 00  WA  0   0 64
+  [29] .rela.gnu.linkonce.this_module RELA            0000000000000000 001370 000030 18   I 33  28  8
+  [30] __versions        PROGBITS        0000000000000000 000818 000100 00   A  0   0  8
+version=1.0
+description=Hello-world module for the IOMICO kernel-modules homework
+author=Emmanuel Sanusi
+license=GPL
+parm=name:Who to greet (default: world)
+parmtype=name:charp
+srcversion=D663BCA9760D44C92CDB8D6
+depends=
+name=hello_emmanuel
+vermagic=6.18.67-v8 SMP preempt mod_unload modversions aarch64
+== symbol CRCs it expects (__versions, first 5)
+init_uts_ns
+_printk
+param_ops_charp
+module_layout
+== built for:   6.18.67-v8 SMP preempt mod_unload modversions aarch64
+== my kernel:   6.18.67-v8-emmanuel-sanusi   (on the board: uname -r)
+########## standin/mismatched-v8-nomodversions.ko
+== file
+standin/mismatched-v8-nomodversions.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=c951475da318ccdd9b05789de334d672a0e0171c, not stripped
+== modinfo
+filename:       /home/emmanuel-sanusi/iomico/hw04/standin/mismatched-v8-nomodversions.ko
+version:        1.0
+description:    Hello-world module for the IOMICO kernel-modules homework
+author:         Emmanuel Sanusi
+license:        GPL
+srcversion:     D663BCA9760D44C92CDB8D6
+depends:        
+name:           hello_emmanuel
+vermagic:       6.18.67-v8 SMP preempt mod_unload aarch64
+parm:           name:Who to greet (default: world) (charp)
+== the raw .modinfo section (where all of that text physically lives)
+  [22] .modinfo          PROGBITS        0000000000000000 000140 000124 00   A  0   0  1
+  [28] .gnu.linkonce.this_module PROGBITS        0000000000000000 000350 0004c0 00  WA  0   0 64
+  [29] .rela.gnu.linkonce.this_module RELA            0000000000000000 001210 000030 18   I 32  28  8
+version=1.0
+description=Hello-world module for the IOMICO kernel-modules homework
+author=Emmanuel Sanusi
+license=GPL
+parm=name:Who to greet (default: world)
+parmtype=name:charp
+srcversion=D663BCA9760D44C92CDB8D6
+depends=
+name=hello_emmanuel
+vermagic=6.18.67-v8 SMP preempt mod_unload aarch64
+== symbol CRCs it expects (__versions, first 5)
+== built for:   6.18.67-v8 SMP preempt mod_unload aarch64
+== my kernel:   6.18.67-v8-emmanuel-sanusi   (on the board: uname -r)

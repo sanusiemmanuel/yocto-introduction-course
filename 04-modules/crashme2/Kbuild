@@ -1,0 +1,3 @@
+obj-m := crashme2.o
+crashme2-y := crashme.o
+ccflags-y += -g

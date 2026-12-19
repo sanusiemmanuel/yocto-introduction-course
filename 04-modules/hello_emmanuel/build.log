@@ -1,0 +1,10 @@
+make -C /home/emmanuel-sanusi/iomico/linux/build M=/home/emmanuel-sanusi/iomico/hw04/hello ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LOCALVERSION= modules
+make[1]: Entering directory '/home/emmanuel-sanusi/iomico/linux/build'
+make[2]: Entering directory '/home/emmanuel-sanusi/iomico/hw04/hello'
+  CC [M]  hello_emmanuel.o
+  MODPOST Module.symvers
+  CC [M]  hello_emmanuel.mod.o
+  CC [M]  .module-common.o
+  LD [M]  hello_emmanuel.ko
+make[2]: Leaving directory '/home/emmanuel-sanusi/iomico/hw04/hello'
+make[1]: Leaving directory '/home/emmanuel-sanusi/iomico/linux/build'

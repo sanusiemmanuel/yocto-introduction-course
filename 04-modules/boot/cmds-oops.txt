@@ -1,0 +1,7 @@
+cat /proc/sys/kernel/tainted; cat /proc/sys/kernel/panic_on_oops
+insmod /root/crashme.ko
+echo "insmod exit status: $?"
+echo "still alive?"; uname -r; lsmod
+cat /proc/sys/kernel/tainted
+rmmod crashme
+poweroff -f

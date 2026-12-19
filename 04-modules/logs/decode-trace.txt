@@ -1,0 +1,43 @@
+$ CROSS_COMPILE=aarch64-linux-gnu- ~/iomico/linux/scripts/faddr2line crashme.ko crash_init+0x28/0xfd0
+skipping crash_init address at 0x30 due to size mismatch (0xfd0 != 0x48)
+no match for crash_init+0x28/0xfd0
+
+$ CROSS_COMPILE=aarch64-linux-gnu- ~/iomico/linux/scripts/faddr2line crashme.ko crash_init+0x28
+crash_init+0x28/0x48:
+crash_init at /home/emmanuel-sanusi/iomico/hw04/crashme/crashme.c:23 (discriminator 2)
+
+$ ~/iomico/linux/scripts/decode_stacktrace.sh ~/iomico/linux/build/vmlinux ~/iomico/linux/build ~/iomico/hw04/crashme < trace-only.txt
+Call trace:
+ crash_init (/home/emmanuel-sanusi/iomico/hw04/crashme/crashme.c:23 (discriminator 2)) crashme (P)
+do_one_initcall (??:?)
+do_init_module (main.c:?)
+load_module (main.c:?)
+__do_sys_init_module (main.c:?)
+__arm64_sys_init_module (??:?)
+invoke_syscall.constprop.0 (syscall.c:?)
+el0_svc_common.constprop.0 (syscall.c:?)
+do_el0_svc (??:?)
+el0_svc (entry-common.c:?)
+el0t_64_sync_handler (??:?)
+el0t_64_sync (entry.o:?)
+Code: 910003fd 97ffffed d2800000 52800541 (b9000001)
+All code
+========
+   0:	910003fd 	.word	0x910003fd
+   4:	97ffffed 	.word	0x97ffffed
+   8:	d2800000 	.word	0xd2800000
+   c:	52800541 	.word	0x52800541
+  10:*	b9000001 	.word	0xb9000001		<-- trapping instruction
+
+Code starting with the faulting instruction
+===========================================
+   0:	b9000001 	.word	0xb9000001
+---[ end trace 0000000000000000 ]---
+
+$ aarch64-linux-gnu-objdump -dl crashme.ko   (around the faulting instruction)
+  24:	94000000 	bl	0 <_printk>
+/home/emmanuel-sanusi/iomico/hw04/crashme/crashme.c:23 (discriminator 2)
+  28:	d2800000 	mov	x0, #0x0                   	// #0
+  2c:	52800541 	mov	w1, #0x2a                  	// #42
+  30:	b9000001 	str	w1, [x0]
+/home/emmanuel-sanusi/iomico/hw04/crashme/crashme.c:24

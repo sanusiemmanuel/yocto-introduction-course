@@ -1,0 +1,12 @@
+uname -r
+ls /root
+modinfo /root/mismatched-v8.ko
+insmod /root/mismatched-v8.ko; echo "exit=$?"
+dmesg | tail -n 2
+insmod /root/mismatched-x86.ko; echo "exit=$?"
+dmesg | tail -n 2
+modprobe definitely_not_a_module; echo "exit=$?"
+insmod /bin/busybox; echo "exit=$?"
+dmesg | tail -n 1
+lsmod
+poweroff -f

@@ -1,0 +1,10 @@
+# Captured on the serial console after a clean boot (no commands typed before these). Full log: boot-autoload.log
+~ # uname -r
+6.18.67-v8-emmanuel-sanusi
+~ # lsmod
+hello_emmanuel 12288 0 - Live 0xffffffd191662000 (O)
+~ # cat /sys/module/hello_emmanuel/parameters/name
+Emmanuel
+~ # cat /sys/module/hello_emmanuel/refcnt /sys/module/hello_emmanuel/initstate
+0
+live
